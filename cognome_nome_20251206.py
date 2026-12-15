@@ -23,15 +23,16 @@ class BaseHandler(tornado.web.RequestHandler):
             title = self.get_query_argument("title", None)
             category = self.get_query_argument("category", None)
             genre = self.get_query_argument("genre", None)
+            min_rating=self.get_query_argument("min_rating",None)
             if title:
                 filtro["title"] = title
             if category and category=="film" or category=="serie":
                 filtro["category"] = category
             if genre:
                 filtro["genre"] = genre
+            if min_rating:
+                filtro["rating"]={"$gte":int(min_rating)}
             films = await media_collection.find(filtro).to_list()
-            if title is None and category is None and genre is None:
-                films = await media_collection.find().to_list()
             for film in films:
                 film["_id"] = str(film["_id"])
             print(films)
