@@ -5,7 +5,7 @@ import json
 from bson import ObjectId
 from pymongo import AsyncMongoClient
 
-client = AsyncMongoClient("mongodb://localhost:27017")
+client = AsyncMongoClient("mongodb://mongodb:27017")
 db = client["media_db"]
 media_collection = db["media"]
 

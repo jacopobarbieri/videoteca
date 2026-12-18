@@ -3,7 +3,7 @@ import json
 from pymongo import AsyncMongoClient
 
 async def main():
-    client = AsyncMongoClient("mongodb://localhost:27017")
+    client = AsyncMongoClient("mongodb://mongodb:27017")
     db = client["media_db"]
     media_collection = db["media"]
 
